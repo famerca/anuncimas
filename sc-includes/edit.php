@@ -225,7 +225,7 @@ if (isset($_GET['i'])) {
 					</div>
 				<?php endif; ?>
 
-				<form id="new_item_post" class="fm formulario-multi-etapa" method="post" action="<?= htmlspecialchars($_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+				<form id="new_item_post" class="formulario-multi-etapa" method="post" action="<?= htmlspecialchars($_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
 
 					<?php /* Campos ocultos del anuncio */ ?>
 					<input type="hidden" name="category" value="<?= htmlspecialchars($ad['ad']['ID_cat'] ?? ''); ?>">
@@ -257,7 +257,7 @@ if (isset($_GET['i'])) {
 									</div>
 
 									<div class="frm-grupo">
-										<label for="edit_provincia" class="frm-etiqueta">Selecciona una provincia *</label>
+										<label for="edit_provincia" class="frm-etiqueta">Dónde se motrará tu anuncio:</label>
 
 										<div class="custom-select-wrapper" id="custom-edit-provincia-wrapper">
 											<button type="button" class="frm-campo custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" data-select-id="edit_provincia">
@@ -473,6 +473,7 @@ if (isset($_GET['i'])) {
 											<div class="dia-horario" id="horario-<?= $key ?>" data-dia="<?= $key ?>">
 												<span class="nombre-dia"><?= $nombre_dia ?>:</span>
 												<button type="button" class="btn-dia-estado <?= $activo ? 'disponible' : 'no-disponible' ?>" data-dia="<?= $key ?>"><?= $activo ? 'Disponible' : 'No disponible' ?></button>
+												<input type="hidden" id="horario_dia_<?= $key ?>_activo" name="horario_dia[<?= $key ?>][activo]" value="<?= $activo ? 1 : 0 ?>">
 												<div class="horas-dia <?= $activo ? '' : 'oculto' ?>">
 													<div class="inputhorahorario">
 														<label class="iconohorario"><?php echo $GLOBALS['sol']; ?></label>
@@ -501,6 +502,13 @@ if (isset($_GET['i'])) {
 												</div>
 											</div>
 										<?php } ?>
+									</div>
+									<div id="error-horarioDos" class="error-msg oculto">Debes configurar el horario.</div>
+									<div id="horario-feedback" style="margin-top: 10px;">
+										<button type="button" class="botones-horario-pestana" id="btn-administrar-horario-feedback"
+											onclick="window.abrirModalHorario(true)">
+											Administrar horario
+										</button>
 									</div>
 									<div class="error-msg oculto" id="error-horario">Debes marcar al menos un día como disponible y configurar su horario.</div>
 								</div>
@@ -656,6 +664,8 @@ if (isset($_GET['i'])) {
 					</div>
 
 				</form>
+
+				<?php loadBlock("gestionar-horario-modal"); ?>
 
 			<?php endif; ?>
 

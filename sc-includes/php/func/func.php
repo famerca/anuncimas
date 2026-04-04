@@ -1452,7 +1452,7 @@ function loadBlock($block, $data = array())
     $module = strtolower($block);
     $module = ABSPATH . 'sc-includes/blocks/' . $module . '.php';
     if (file_exists($module)) {
-        include $module;
+        include($module);
     }
 }
 

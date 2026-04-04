@@ -42,24 +42,33 @@
     const inputUrlLateral = document.getElementById('input-url-banner-lateral');
     const contenedorInputLateral = document.getElementById('url-banner-lateral');
 
-    // Crear el div para el error específico del horario en la etapa (el que solicitaste)
-    const errorHorarioDosDiv = document.createElement('div');
-    errorHorarioDosDiv.id = 'error-horarioDos'; // ID solicitado
-    errorHorarioDosDiv.classList.add('error-msg', 'oculto');
-    errorHorarioDosDiv.textContent = 'Debes configurar el horario.'; // Texto fijo solicitado
+    // En modo 'edit' los divs de horario ya existen en el HTML — los reutilizamos.
+    // En modo 'new' los creamos dinámicamente e insertamos en el DOM.
+    let errorHorarioDosDiv, horarioFeedbackDiv, horarioSubmitErrorDiv;
 
-    // Crear el div para el feedback dinámico del horario
-    const horarioFeedbackDiv = document.createElement('div');
-    horarioFeedbackDiv.id = 'horario-feedback';
-    horarioFeedbackDiv.style.marginTop = '10px';
+    if (formType === 'edit') {
+        // Reutilizar elementos que ya están en edit.php
+        errorHorarioDosDiv = document.getElementById('error-horarioDos') || document.createElement('div');
+        horarioFeedbackDiv = document.getElementById('horario-feedback') || document.createElement('div');
+        horarioSubmitErrorDiv = document.getElementById('error-horario-submit') || document.createElement('div');
+    } else {
+        // Crear el div para el error específico del horario en la etapa
+        errorHorarioDosDiv = document.createElement('div');
+        errorHorarioDosDiv.id = 'error-horarioDos';
+        errorHorarioDosDiv.classList.add('error-msg', 'oculto');
+        errorHorarioDosDiv.textContent = 'Debes configurar el horario.';
 
-    // Crear el div para errores de horario en el SUBMIT FINAL del formulario
-    const horarioSubmitErrorDiv = document.createElement('div');
-    horarioSubmitErrorDiv.id = 'error-horario-submit';
-    horarioSubmitErrorDiv.classList.add('error-msg', 'oculto');
+        // Crear el div para el feedback dinámico del horario
+        horarioFeedbackDiv = document.createElement('div');
+        horarioFeedbackDiv.id = 'horario-feedback';
+        horarioFeedbackDiv.style.marginTop = '10px';
 
-    // Insertar los divs relacionados con el horario en el DOM (solo en modo 'new')
-    if (formType === 'new') {
+        // Crear el div para errores de horario en el SUBMIT FINAL del formulario
+        horarioSubmitErrorDiv = document.createElement('div');
+        horarioSubmitErrorDiv.id = 'error-horario-submit';
+        horarioSubmitErrorDiv.classList.add('error-msg', 'oculto');
+
+        // Insertar los divs en el DOM (solo en modo 'new')
         if (contenedorHorario && contenedorHorario.parentNode) {
             let currentInsertionPoint = contenedorHorario;
 
@@ -174,14 +183,23 @@
         } else {
             // En modo edit, la etapa-anuncio no requiere confirmación del horario via localStorage
             horarioConfirmadoParaAvanzar = true;
+            // Registrar listener del botón ya existente en el HTML de edit.php
+            horarioFeedbackDiv?.querySelector('#btn-administrar-horario-feedback')?.addEventListener('click', abrirGestorHorario);
         }
     }
 
     function abrirGestorHorario(event) {
-        event.preventDefault();
-        const urlGestor = 'sc-includes/gestionar_horario.php/';
-        window.open(urlGestor, 'gestorHorarioTab', 'width=600,height=700,scrollbars=yes,resizable=yes');
-        actualizarFeedbackHorario('gestionando');
+        if (event) event.preventDefault();
+        if (formType === 'edit') {
+            // Usar el modal inline en lugar de ventana emergente
+            if (typeof window.abrirModalHorario === 'function') {
+                window.abrirModalHorario(true);
+            }
+        } else {
+            const urlGestor = 'sc-includes/gestionar_horario.php/';
+            window.open(urlGestor, 'gestorHorarioTab', 'width=600,height=700,scrollbars=yes,resizable=yes');
+            actualizarFeedbackHorario('gestionando');
+        }
     }
 
     function cargarHorarioDesdeStorage(confirmarParaAvanzarEtapa = false) {
