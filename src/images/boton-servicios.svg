@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="5575.0894"
+   height="1882.3721"
+   viewBox="0 0 5575.0894 1882.3721"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <rect
+       x="484.28436"
+       y="1178.3929"
+       width="5213.854"
+       height="678.35266"
+       id="rect11" />
+  </defs>
+  <g
+     id="g1"
+     transform="translate(-520.15033,-2151.2947)">
+    <g
+       id="group-R5">
+      <path
+         id="path3"
+         d="m 45714.3,9747.5 h -15787 v 971.6 H 44642.9 V 22865.583 H 29927.3 v 971.6 h 15787 V 9747.5"
+         style="fill:#231f20;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,5333.3333)" />
+      <path
+         id="path4"
+         d="M 2008.5199,2890.8414 H 520.15035 V 2151.2947 H 3970.5866 v 129.5467 H 663.01701 v 610"
+         style="fill:#ff3399;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.133333" />
+      <path
+         id="path5"
+         d="M 29779.4,9747.5 H 4003.884 v 5546.6 h 1071.5 v -4575 H 29779.4 v -971.6"
+         style="fill:#ff3399;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,5333.3333)" />
+      <text
+         xml:space="preserve"
+         id="text11"
+         style="font-style:normal;font-variant:normal;font-weight:900;font-stretch:normal;font-size:600px;line-height:1;font-family:Nunito;-inkscape-font-specification:'Nunito Heavy';text-align:center;letter-spacing:1.68px;white-space:pre;shape-inside:url(#rect11);display:inline;fill:#000000;fill-opacity:1;stroke-width:3"
+         transform="translate(232.47097,1579.0216)"><tspan
+           x="671.7117"
+           y="1623.114"
+           id="tspan4"><tspan
+             dx="0 0 0 0 0 0 0 0 0 0 0 0 0 0.0001758337 -0.00025141239 0.00011479855"
+             id="tspan3">Servicio de pago</tspan></tspan></text>
+    </g>
+  </g>
+</svg>

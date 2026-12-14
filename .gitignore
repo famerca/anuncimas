@@ -1,0 +1,56 @@
+# ==========================================
+# Contenido subido por usuarios y generado
+# ==========================================
+/src/photos/
+/src/profile/
+/src/js/photos/
+/src/facturas/
+/src/images/banners/20*/
+/sc-includes/uploads/temp/
+/tmp/
+/sitemaps/*.xml
+
+# ==========================================
+# Configuración sensible y entorno
+# ==========================================
+.env
+.env.*
+/config.php
+
+# ==========================================
+# Logs y temporales
+# ==========================================
+*.log
+error_log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ==========================================
+# Backups y archivos comprimidos / SQL
+# ==========================================
+/_backup/
+/sc-admin/backup/*.sql
+/sc-admin/backup/*.zip
+/sc-admin/backup/*.gz
+*.zip
+*.rar
+*.tar.gz
+*.sql
+
+# ==========================================
+# Dependencias
+# ==========================================
+/vendor/
+node_modules/
+
+# ==========================================
+# IDEs y sistema operativo
+# ==========================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db

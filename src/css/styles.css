@@ -1,0 +1,657 @@
+/* --- CÓDIGO UNIFICADO Y CORREGIDO --- */
+
+/* 1. IMPORTAR LA FUENTE MONTSERRAT DESDE GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+body {
+    /* 2. APLICAR LA FUENTE MONTSERRAT A TODO EL CUERPO */
+    font-family: "Montserrat", sans-serif;
+    background: #000000;
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    width: 95%;
+    margin: auto;
+    padding: 20px;
+}
+
+h1, h2, h3, button, input, select, textarea {
+    font-family: "Montserrat", sans-serif;
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.perfil-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 80px;
+    padding-bottom: 40px;
+    position: relative;
+}
+
+.galeria-y-about {
+    flex: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border: none;
+    background-color: transparent;
+    gap: 0;
+    margin-top: -10px;
+}
+
+.columna-derecha {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-left: 5px;
+    gap: 10px;
+}
+
+/* --- CONTENEDOR DEL BOTÓN (PC) --- */
+.contenedor-acciones-top {
+    position: absolute;
+    right: 0;
+    top: -70px;
+    z-index: 100;
+    display: flex;
+    justify-content: right;
+}
+
+.btn-circular-volver {
+    width: 60px;
+    height: 60px;
+    background-color: #ffffff;
+    border: 3px solid #f1c40f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.btn-circular-volver:hover {
+    background-color: #f1c40f;
+    color: #000;
+    border-color: #f1c40f;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-circular-volver:hover i {
+    transform: rotate(-360deg);
+}
+
+.btn-circular-volver:active {
+    transform: scale(0.9);
+}
+
+/* --- PANEL DE CONTACTO --- */
+.panel-contacto {
+    background: #000000;
+    color: #fff;
+    padding: 20px 35px;
+    border-radius: 4px;
+    text-align: center;
+    outline: 1px solid #ddd;
+    outline-offset: 5px;
+}
+
+.badge-popular {
+    background: #ff0055;
+    display: inline-block;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* TAMAÑO REDUCIDO PARA ESCRITORIO */
+.nombre-perfil-header {
+    color: #ff0084;
+    font-size: 1.1rem; 
+    font-weight: 800;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.ubicacion {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+/* TAMAÑO REDUCIDO PARA ESCRITORIO */
+.numero-telefono {
+    font-size: 1.2rem; 
+    margin: 5px 0;
+    padding: 6px;
+    background: #000000;
+    border-radius: 4px;
+    color: #fff;
+    word-break: break-all;
+}
+
+.fila-botones-top {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+    margin-bottom: 12px;
+}
+
+.btn-accion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px; /* Reducido ligeramente en PC */
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.85rem; /* Reducido ligeramente en PC */
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-whatsapp-mini {
+    background-color: #00897b;
+    color: white;
+}
+
+.btn-ligar-mini {
+    background-color: #f1c40f;
+    color: #000;
+    border: 2px solid #e67e22;
+}
+
+.btn-favoritos-grande {
+    width: 100%;
+    background: #ff3399;
+    color: white;
+    padding: 12px; /* Reducido ligeramente en PC */
+    border-radius: 50px;
+    border: none;
+    font-weight: bold;
+    font-size: 0.9rem; /* Reducido ligeramente en PC */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-accion:hover, .btn-favoritos-grande:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+}
+
+.galeria-fiverr {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 0 auto !important;
+    width: 100%;
+    max-width: 580px;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: transparent !important;
+}
+
+.foto-principal-container {
+    flex: 3;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: transparent !important;
+    border-radius: 4px;
+}
+
+.foto-grande {
+    max-width: 100%;
+    max-height: 600px;
+    height: auto;
+    object-fit: scale-down;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background-color: transparent !important;
+}
+
+.miniaturas-derecha {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    background-color: transparent !important;
+}
+
+.miniaturas-derecha img {
+    width: 120px;
+    height: auto;
+    max-height: 150px;
+    object-fit: scale-down;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+    background-color: transparent !important;
+}
+
+.miniaturas-derecha img:hover {
+    border-color: #f1c40f;
+    transform: scale(1.05);
+}
+
+.miniatura-borde {
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.miniatura-borde:hover {
+    border-color: #f1c40f;
+}
+
+.perfil-detalles, .disponibilidad, .info-extra {
+    background: #000000;
+    padding: 25px;
+    margin-top: 10px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #ffffff;
+}
+
+/* --- ESTILO DE LAS BADGES ACTUALIZADO (SEGÚN IMAGEN) --- */
+.badges-verificacion {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: flex-end; /* Alineados a la derecha */
+}
+
+.badge {
+    display: inline-flex; 
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #ffffff;
+}
+
+.badge-verificado { background-color: #2ecc71; }
+.badge-increible { background-color: #f39c12; }
+.badge-oro { background-color: #d4ac0d; }
+
+.descripcion-perfil {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 4.8em;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: justify;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Títulos en Escritorio */
+.about-me h3, .servicios h3, .disponibilidad h3 {
+    border-bottom: 3px solid #f1c40f;
+    display: inline-block;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    font-size: 1.3rem; 
+}
+
+/* --- SERVICIOS CON ANIMACIÓN FLUIDA --- */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 15px;
+    margin-top: 10px;
+    overflow: hidden;
+    max-height: 500px; 
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.servicio-item {
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    transition: opacity 0.4s ease;
+}
+
+.check-amarillo {
+    color: #f1c40f;
+    margin-right: 8px;
+    font-size: 0.8rem;
+}
+
+/* --- SECCIÓN RESPONSIVE --- */
+@media (max-width: 900px) {
+    .perfil-grid {
+        display: flex;
+        flex-direction: column !important;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .contenedor-acciones-top {
+        position: static;
+        order: -1;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        margin-bottom: 15px !important;
+        padding-right: 5px;
+    }
+
+    .btn-circular-volver {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .galeria-y-about {
+        order: 1;
+        width: 100% !important;
+    }
+
+    .columna-derecha {
+        order: 2;
+        width: 100% !important;
+        padding-left: 0 !important;
+    }
+
+    .panel-contacto {
+        order: 1; 
+        margin: 10px 0 !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .servicios-grid {
+        grid-template-columns: 1fr;
+        max-height: 160px; 
+    }
+
+    .servicio-oculto {
+        opacity: 0.3;
+    }
+
+    .servicios-expandido .servicio-oculto {
+        opacity: 1;
+    }
+
+    #btn-ver-mas-servicios {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+        background: transparent;
+        color: #f1c40f;
+        border: 1px solid #f1c40f;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+}
+
+/* AJUSTES PARA RESOLUCIÓN MÍNIMA 360x412 */
+@media (max-width: 600px) {
+    .container { padding: 5px; width: 96%; }
+    
+    body { font-size: 0.85rem; }
+
+    .panel-contacto {
+        padding: 12px 10px; /* Reducido para evitar desbordamiento */
+        outline: none; 
+    }
+
+    .nombre-perfil-header { 
+        font-size: 1.1rem; 
+        word-break: break-word; /* Evita que el nombre largo rompa el diseño */
+    } 
+
+    .ubicacion { font-size: 0.85rem; }
+
+    .numero-telefono { 
+        font-size: 1.1rem; 
+        padding: 5px;
+        word-break: break-all; /* Vital para números o IDs largos */
+    }
+
+    .fila-botones-top {
+        gap: 6px; 
+        margin-top: 10px;
+        flex-wrap: wrap; /* Permite que los botones bajen si no caben */
+    }
+
+    /* --- REDUCCIÓN EXTREMA DE BOTONES SEGÚN SEGUNDA IMAGEN --- */
+    .btn-accion {
+        padding: 6px 10px;  
+        font-size: 0.75rem; 
+        gap: 4px;
+        border-radius: 30px;
+        min-width: 100px; /* Asegura un tamaño mínimo clickeable */
+    }
+
+    .btn-favoritos-grande {
+        font-size: 0.8rem;    
+        padding: 10px;        
+        margin-top: 5px;
+        border-radius: 30px;
+    }
+
+    .badges-verificacion {
+        justify-content: center; /* Centrado en móviles pequeños */
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        font-size: 0.65rem;
+        padding: 4px 10px;
+    }
+
+    .about-me h3, .servicios h3, .disponibilidad h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .perfil-detalles, .disponibilidad, .info-extra {
+        padding: 15px 12px;
+        margin-top: 8px;
+    }
+
+    .galeria-fiverr {
+        padding: 8px;
+        gap: 10px;
+    }
+
+    .miniaturas-derecha img {
+        width: 70px; /* Más pequeño para móviles */
+    }
+    
+    .descripcion-perfil {
+        height: auto;
+        -webkit-line-clamp: 5;
+        font-size: 0.85rem;
+    }
+}
+
+/* RESTO DE ESTILOS NO TOCADOS */
+.status-normal {
+    text-align: right !important;
+    color: #ffffff;
+}
+
+/* --- SECCIÓN DISPONIBILIDAD (SIN NEGRITAS Y ALINEADO DERECHA) --- */
+.tabla-horarios {
+    width: 100%;
+}
+
+.tabla-horarios td {
+    padding: 8px 0;
+    border: none !important;
+    font-size: 0.95rem;
+    font-weight: 400; /* Fuerza a que no haya negritas */
+}
+
+/* Mueve los horarios y etiquetas a la derecha */
+.tabla-horarios td:first-child {
+    text-align: left;
+}
+
+.tabla-horarios td:last-child {
+    text-align: right;
+}
+
+.label-busy-amarillo {
+    background: #f1c40f;
+    color: #000;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 400; /* Sin negrita en la etiqueta */
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.mensaje-automatico {
+    margin-top: 25px;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #666;
+    border: none;
+    background: transparent;
+}
+
+/* --- AJUSTE SOLICITADO: FUENTE UN POQUITO MÁS GRANDE QUE DISPONIBILIDAD --- */
+.info-extra .detalle-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #333 !important; 
+    font-size: 1.05rem; /* Un poquito más que el 0.95rem de disponibilidad */
+}
+
+.info-extra .detalle-info:last-child {
+    border-bottom: none !important;
+}
+
+.detalle-info strong {
+    font-weight: 400; /* Sin negrita */
+    color: #ffffff;
+}
+
+.banderas {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.banderas img {
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.compartir-container {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.input-group-copiar {
+    display: flex;
+    align-items: stretch;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 450px;
+    margin: 10px auto;
+}
+
+.input-enlace {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    color: #555;
+    outline: none;
+}
+
+.btn-copiar-enlace {
+    background-color: #f1c40f;
+    color: #000;
+    border: none;
+    padding: 0 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-copiar-enlace:hover { background-color: #d4ac0d; }
+
+.redes-iconos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-share {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.fb { background: #3b5998; }
+.tw { background: #1da1f2; }
